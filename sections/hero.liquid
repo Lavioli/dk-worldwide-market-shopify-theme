@@ -1,0 +1,40 @@
+<div class="hero"><div class="w">
+  <div>
+    <h1>{{ 'hero.title' | t }}</h1>
+    {%- if request.locale.iso_code contains 'zh' %}<p class="ln">{{ 'hero.line' | t }}</p>{% endif %}
+    <p>{{ 'hero.text' | t }}</p>
+    {%- assign target = section.settings.collection | default: collections['gift-boxes'] -%}
+    <a class="btn gold" href="{{ target.url | default: routes.all_products_collection_url }}">{{ 'hero.button' | t }}</a>
+  </div>
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 1100 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}
+    {% render 'scene' %}
+  {%- endif -%}
+</div></div>
+<div class="fret"></div>
+<div class="w" style="padding-top:18px">{% render 'section-links', current: '' %}</div>
+
+{% schema %}
+{
+  "name": "Opening banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Leave empty to use the moon gate artwork."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Button goes to"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Opening banner"
+    }
+  ]
+}
+{% endschema %}

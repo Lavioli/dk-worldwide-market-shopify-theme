@@ -1,0 +1,7 @@
+{%- liquid
+  assign name = variant.title
+  if request.locale.iso_code contains 'zh'
+    assign name = name | replace: 'boxes', '盒' | replace: 'box', '盒'
+  endif
+  echo name | escape
+-%}

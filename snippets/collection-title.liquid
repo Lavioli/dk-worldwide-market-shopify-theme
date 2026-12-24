@@ -1,0 +1,16 @@
+{%- liquid
+  case collection.handle
+    when 'gift-boxes'
+      echo 'sections.gift_boxes' | t
+    when 'mushrooms'
+      echo 'sections.mushrooms' | t
+    when 'dried-food'
+      echo 'sections.dried_food' | t
+    when 'specials'
+      echo 'sections.specials' | t
+    when 'all'
+      echo 'sections.all' | t
+    else
+      echo collection.title | escape
+  endcase
+-%}

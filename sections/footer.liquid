@@ -1,0 +1,21 @@
+<div class="fret"></div>
+<footer class="foot"><div class="w">
+  <p>{{ 'footer.notice' | t }}</p>
+  <div>{%- for policy in shop.policies -%}{%- if policy != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}{%- endfor -%}</div>
+  {%- if section.settings.contact != blank %}<div>{{ section.settings.contact }}</div>{% endif -%}
+  <div class="row">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</div>
+  <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+</div></footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "contact",
+      "label": "Address, phone, email and hours"
+    }
+  ]
+}
+{% endschema %}

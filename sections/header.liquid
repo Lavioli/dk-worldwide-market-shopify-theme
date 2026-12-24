@@ -1,0 +1,39 @@
+<header class="head">
+  <div class="w top">
+    <a class="logo" href="{{ routes.root_url }}">{% render 'brand' %}</a>
+    <nav aria-label="{{ 'general.menu' | t }}">
+      <a href="{{ routes.root_url }}"{% if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'product' %} aria-current="page"{% endif %}>{{ 'nav.shop' | t }}</a>
+      {%- if section.settings.prepare != blank %}<a href="{{ section.settings.prepare.url }}"{% if page.id == section.settings.prepare.id and page != blank %} aria-current="page"{% endif %}>{{ 'nav.prepare' | t }}</a>{% endif %}
+      {%- if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'nav.orders' | t }}</a>{% endif %}
+      {%- if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}"{% if request.page_type == 'policy' %} aria-current="page"{% endif %}>{{ 'nav.policies' | t }}</a>{% endif %}
+    </nav>
+    {%- if localization.available_languages.size > 1 -%}
+      {%- form 'localization', id: 'language-form' -%}
+        {%- for language in localization.available_languages -%}
+          {%- if language.iso_code != localization.language.iso_code -%}
+            <button name="language_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}">{% if language.iso_code contains 'zh' %}中文{% else %}{{ language.endonym_name | capitalize }}{% endif %}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endform -%}
+    {%- endif -%}
+    <a class="btn gold" href="{{ routes.cart_url }}">{{ 'nav.cart' | t }} <span id="cart-count">{{ cart.item_count }}</span></a>
+  </div>
+  <form class="w find" action="{{ routes.search_url }}" role="search">
+    <label for="q">{{ 'general.search' | t }}</label>
+    <input type="search" id="q" name="q" value="{{ search.terms | escape }}" autocomplete="off">
+    <input type="hidden" name="type" value="product">
+  </form>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "page",
+      "id": "prepare",
+      "label": "Prepare page"
+    }
+  ]
+}
+{% endschema %}

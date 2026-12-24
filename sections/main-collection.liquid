@@ -1,0 +1,23 @@
+<div class="w band">
+{% render 'section-links', current: collection.handle %}
+{%- paginate collection.products by 24 -%}
+  <div class="row sp" style="margin-top:20px"><h1>{% render 'collection-title', collection: collection %}</h1><span class="mute">{{ 'list.count' | t: n: collection.products_count }}</span></div>
+  {%- if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif -%}
+  <form class="row" style="margin-top:12px"><label for="sort">{{ 'list.sort' | t }}</label>
+    <select id="sort" name="sort_by" style="width:auto">{%- assign sort = collection.sort_by | default: collection.default_sort_by -%}{%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}</select>
+    <noscript><button>{{ 'list.apply' | t }}</button></noscript></form>
+  <div class="grid">{%- for product in collection.products -%}{% render 'product-tile', product: product %}{%- else -%}<p>{{ 'list.empty' | t }}</p>{%- endfor -%}</div>
+  {%- if paginate.pages > 1 -%}<nav class="row" style="margin-top:28px">
+    {%- if paginate.previous -%}<a class="btn" href="{{ paginate.previous.url }}">{{ 'general.prev_page' | t }}</a>{%- endif -%}
+    <span>{{ 'general.page' | t: n: paginate.current_page, total: paginate.pages }}</span>
+    {%- if paginate.next -%}<a class="btn" href="{{ paginate.next.url }}">{{ 'general.next_page' | t }}</a>{%- endif -%}
+  </nav>{%- endif -%}
+{%- endpaginate -%}
+{%- if collection.handle == 'gift-boxes' and settings.silk_choice %}{% render 'silk-guide' %}{% endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection"
+}
+{% endschema %}

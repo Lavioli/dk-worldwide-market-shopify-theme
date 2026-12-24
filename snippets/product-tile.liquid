@@ -1,0 +1,19 @@
+{%- assign v = product.selected_or_first_available_variant -%}
+<article class="it">
+  <a class="pk" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{% render 'product-image', product: product, size: 400 %}</a>
+  <div class="b">
+    <span class="tag{% if v.compare_at_price > v.price %} sale{% endif %}">{{ v.price | money }}{% if v.compare_at_price > v.price %}<s><span class="vh">{{ 'product.was' | t }} </span>{{ v.compare_at_price | money }}</s>{% endif %}</span>
+    <h3><a href="{{ product.url }}">{% render 'product-title', product: product %}</a></h3>
+    <div class="mute">{% unless product.has_only_default_variant %}{% render 'variant-title', variant: v %}{% endunless %} {% render 'unit-price', variant: v %}</div>
+    {%- if product.available == false -%}
+      <div class="more"><button disabled>{{ 'product.sold_out' | t }}</button></div>
+    {%- elsif product.variants.size > 1 or product.tags contains 'gift-box' -%}
+      <div class="more"><a class="btn" href="{{ product.url }}">{{ 'product.choose' | t }}</a></div>
+    {%- else -%}
+      {%- form 'product', product, data-add: '' -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+        <button type="submit" name="add">{{ 'product.add' | t }}<span class="vh"> {% render 'product-title', product: product %}</span></button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</article>

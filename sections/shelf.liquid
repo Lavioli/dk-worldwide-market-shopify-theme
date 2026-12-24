@@ -1,0 +1,43 @@
+{%- assign shown = section.settings.collection -%}
+{%- if shown != blank and shown.products_count > 0 -%}
+<section class="w" style="padding-top:26px">
+  <div class="row sp"><h2>{% render 'collection-title', collection: shown %}</h2>
+    <div class="row">
+      <button type="button" data-scroll="-1" data-shelf="shelf-{{ section.id }}" aria-label="{{ 'general.back' | t }}">‹</button>
+      <button type="button" data-scroll="1" data-shelf="shelf-{{ section.id }}" aria-label="{{ 'general.next' | t }}">›</button>
+      <a class="btn" href="{{ shown.url }}">{{ 'general.see_all' | t }}</a>
+    </div></div>
+  <div class="shelf" id="shelf-{{ section.id }}">
+    {%- for product in shown.products limit: section.settings.limit -%}{% render 'product-tile', product: product %}{%- endfor -%}
+  </div>
+</section>
+{%- elsif request.design_mode -%}
+<section class="w" style="padding-top:26px"><p class="mute">Choose a collection with products for this shelf.</p></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product shelf",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "label": "Most products to show",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product shelf"
+    }
+  ]
+}
+{% endschema %}

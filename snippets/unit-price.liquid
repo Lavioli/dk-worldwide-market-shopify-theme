@@ -1,0 +1,19 @@
+{%- comment -%} Reads the size from variant names such as "4 oz", "1 lb" or "75 g". {%- endcomment -%}
+{%- liquid
+  assign parts = variant.title | split: ' '
+  assign amount = parts[0] | times: 1.0
+  case parts[1]
+    when 'lb'
+      assign amount = amount | times: 16.0
+    when 'g'
+      assign amount = amount | divided_by: 28.35
+    when 'oz'
+      assign amount = amount
+    else
+      assign amount = 0
+  endcase
+  if amount > 0
+    assign each = variant.price | divided_by: amount | round | money
+    echo 'product.per_oz' | t: price: each
+  endif
+-%}

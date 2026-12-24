@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "specials": {
+      "type": "shelf",
+      "settings": {
+        "collection": "specials",
+        "limit": 12
+      }
+    },
+    "gift_boxes": {
+      "type": "shelf",
+      "settings": {
+        "collection": "gift-boxes",
+        "limit": 12
+      }
+    },
+    "mushrooms": {
+      "type": "shelf",
+      "settings": {
+        "collection": "mushrooms",
+        "limit": 12
+      }
+    },
+    "dried_food": {
+      "type": "shelf",
+      "settings": {
+        "collection": "dried-food",
+        "limit": 12
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "specials",
+    "gift_boxes",
+    "mushrooms",
+    "dried_food"
+  ]
+}

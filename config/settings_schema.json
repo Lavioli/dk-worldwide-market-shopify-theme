@@ -1,0 +1,57 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "D and K",
+    "theme_version": "1.0.0",
+    "theme_author": "D & K",
+    "theme_documentation_url": "https://example.com",
+    "theme_support_url": "https://example.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_en",
+        "label": "English shop name",
+        "default": "D & K"
+      },
+      {
+        "type": "text",
+        "id": "brand_zh",
+        "label": "Chinese shop name",
+        "default": "D & K 环球超市"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Replaces the seal and the shop name."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Browser tab icon"
+      }
+    ]
+  },
+  {
+    "name": "Shop",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping",
+        "label": "Free shipping from (dollars)",
+        "info": "Only controls the message in the cart. Set the real rate in Shipping settings. Use 0 to hide.",
+        "default": 79
+      },
+      {
+        "type": "checkbox",
+        "id": "silk_choice",
+        "label": "Let shoppers choose the silk color",
+        "info": "Shows on products tagged gift-box.",
+        "default": false
+      }
+    ]
+  }
+]

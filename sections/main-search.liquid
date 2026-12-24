@@ -1,0 +1,17 @@
+<div class="w band"><h1>{{ 'list.results' | t }}</h1>
+{%- if search.performed -%}{%- paginate search.results by 24 -%}
+  <p class="mute">{{ 'list.count' | t: n: search.results_count }}</p>
+  {%- if search.results_count == 0 %}<p>{{ 'list.no_match' | t }}</p>{% endif -%}
+  <div class="grid">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'product-tile', product: item %}{%- endif -%}{%- endfor -%}</div>
+  {%- if paginate.pages > 1 -%}<nav class="row" style="margin-top:28px">
+    {%- if paginate.previous -%}<a class="btn" href="{{ paginate.previous.url }}">{{ 'general.prev_page' | t }}</a>{%- endif -%}
+    <span>{{ 'general.page' | t: n: paginate.current_page, total: paginate.pages }}</span>
+    {%- if paginate.next -%}<a class="btn" href="{{ paginate.next.url }}">{{ 'general.next_page' | t }}</a>{%- endif -%}
+  </nav>{%- endif -%}
+{%- endpaginate -%}{%- endif -%}</div>
+
+{% schema %}
+{
+  "name": "Search"
+}
+{% endschema %}

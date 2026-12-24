@@ -1,0 +1,56 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign zh = false
+  if request.locale.iso_code contains 'zh'
+    assign zh = true
+  endif
+  assign first_silk = 'red'
+  for tag in product.tags
+    if tag contains 'silk-'
+      assign first_silk = tag | remove: 'silk-'
+    endif
+  endfor
+  assign species = product.metafields.custom.species.value
+  assign origin = product.metafields.custom.origin.value
+  assign allergens = product.metafields.custom.allergens.value
+  if zh
+    assign origin = product.metafields.custom.origin_zh.value | default: origin
+    assign allergens = product.metafields.custom.allergens_zh.value | default: allergens
+  endif
+-%}
+{%- if product.tags contains 'sample' %}<div class="sample"><div class="w">{{ 'general.sample' | t }}</div></div>{% endif -%}
+<div class="w band pd">
+  <div>
+    <div class="shot">{% render 'product-image', product: product, size: 1000, id: 'main-image' %}</div>
+    {%- for image in product.images offset: 1 -%}<div class="shot">{{ image | image_url: width: 1000 | image_tag: loading: 'lazy' }}</div>{%- endfor -%}
+  </div>
+  <div>
+    <h1>{% render 'product-title', product: product %}</h1>
+    <div class="rte">{%- if zh and product.metafields.custom.description_zh.value != blank -%}<p>{{ product.metafields.custom.description_zh.value | escape }}</p>{%- else -%}{{ product.description }}{%- endif -%}</div>
+    {%- form 'product', product, data-add: '' -%}
+      <fieldset><legend>{{ 'product.size' | t }}</legend><div class="row">
+        {%- for variant in product.variants -%}
+          <label class="pill"><input type="radio" name="id" value="{{ variant.id }}"{% if variant.id == current.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}><span>{% unless product.has_only_default_variant %}{% render 'variant-title', variant: variant %} · {% endunless %}<b>{{ variant.price | money }}</b>{% if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{% endif %}</span></label>
+        {%- endfor -%}
+      </div><p class="mute">{% render 'unit-price', variant: current %}</p></fieldset>
+      {%- if product.tags contains 'gift-box' and settings.silk_choice -%}
+      <fieldset><legend>{{ 'product.silk' | t }}</legend><div class="row"><label class="pill"><input type="radio" name="properties[Silk wrap]" value="{{ 'product.red' | t }}"{% if first_silk == 'red' %} checked{% endif %}{% if product.tags contains 'sample' and product.featured_image == blank %}{% assign file = 'sample-' | append: product.handle | append: '-red.svg' %} data-image="{{ file | asset_url }}"{% endif %}><span><i class="sw red"></i>{{ 'product.red' | t }}</span></label><label class="pill"><input type="radio" name="properties[Silk wrap]" value="{{ 'product.gold' | t }}"{% if first_silk == 'gold' %} checked{% endif %}{% if product.tags contains 'sample' and product.featured_image == blank %}{% assign file = 'sample-' | append: product.handle | append: '-gold.svg' %} data-image="{{ file | asset_url }}"{% endif %}><span><i class="sw gold"></i>{{ 'product.gold' | t }}</span></label><label class="pill"><input type="radio" name="properties[Silk wrap]" value="{{ 'product.jade' | t }}"{% if first_silk == 'jade' %} checked{% endif %}{% if product.tags contains 'sample' and product.featured_image == blank %}{% assign file = 'sample-' | append: product.handle | append: '-jade.svg' %} data-image="{{ file | asset_url }}"{% endif %}><span><i class="sw jade"></i>{{ 'product.jade' | t }}</span></label></div></fieldset>
+      {%- endif -%}
+      <button class="go" type="submit" name="add"{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ 'product.add_cart' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      {{ form | payment_terms }}
+    {%- endform -%}
+    <dl class="spec">
+      {%- if species != blank %}<dt>{{ 'product.species' | t }}</dt><dd>{{ species | escape }}</dd>{% endif -%}
+      {%- if origin != blank %}<dt>{{ 'product.origin' | t }}</dt><dd>{{ origin | escape }}</dd>{% endif -%}
+      {%- if allergens != blank %}<dt>{{ 'product.contains' | t }}</dt><dd>{{ allergens | escape }}</dd>{% endif -%}
+    </dl>
+    <div class="note">{{ 'product.refund' | t }}{% if shop.refund_policy != blank %} <a href="{{ shop.refund_policy.url }}">{{ 'product.refund_link' | t }}</a>{% endif %}</div>
+  </div>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product"
+}
+{% endschema %}

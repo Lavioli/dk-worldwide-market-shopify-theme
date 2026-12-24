@@ -1,0 +1,58 @@
+<div class="w band"><h1>{{ 'cart.title' | t }}</h1>
+{%- if cart.item_count == 0 -%}
+  <p>{{ 'cart.empty' | t }}</p><a class="btn go" href="{{ routes.all_products_collection_url }}">{{ 'general.go_shop' | t }}</a>
+{%- else -%}
+<form class="ct" action="{{ routes.cart_url }}" method="post">
+  <div>
+    {%- for item in cart.items -%}
+    <div class="line">
+      <a href="{{ item.url }}">{%- liquid
+        assign silk = ''
+        for tag in item.product.tags
+          if tag contains 'silk-'
+            assign silk = tag | remove: 'silk-'
+          endif
+        endfor
+        assign chosen = item.properties['Silk wrap']
+        assign gold = 'product.gold' | t
+        assign jade = 'product.jade' | t
+        assign red = 'product.red' | t
+        if chosen == gold
+          assign silk = 'gold'
+        elsif chosen == jade
+          assign silk = 'jade'
+        elsif chosen == red
+          assign silk = 'red'
+        endif
+      -%}{% render 'product-image', product: item.product, size: 200, silk: silk %}</a>
+      <div><b><a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a></b>
+        <div class="mute">{% unless item.product.has_only_default_variant %}{% render 'variant-title', variant: item.variant %}{% endunless %}
+        {%- for property in item.properties -%}{%- assign start = property.first | slice: 0 -%}{%- if property.last != blank and start != '_' -%}<br>{% if property.first == 'Silk wrap' %}{{ 'product.silk' | t }}{% else %}{{ property.first | escape }}{% endif %}: {{ property.last | escape }}{%- endif -%}{%- endfor -%}</div>
+        <div class="qty"><button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}">−</button><input type="number" name="updates[]" min="0" value="{{ item.quantity }}" aria-label="{{ 'cart.quantity' | t }}"><button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}">+</button><a class="mute" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div>
+      </div>
+      <b>{{ item.final_line_price | money }}</b>
+    </div>
+    {%- endfor -%}
+  </div>
+  <div class="box">
+    {%- assign goal = settings.free_shipping | times: 100 -%}
+    {%- if goal > 0 -%}
+      {%- assign left = goal | minus: cart.total_price -%}
+      {%- assign done = cart.total_price | times: 100 | divided_by: goal | at_most: 100 -%}
+      <p>{% if left > 0 %}{%- assign amount = left | money -%}{{ 'cart.to_free' | t: amount: amount }}{% else %}{{ 'cart.free' | t }}{% endif %}</p>
+      <div class="bar"><i style="width:{{ done }}%"></i></div>
+    {%- endif -%}
+    <p><label for="greeting">{{ 'cart.greeting' | t }}</label><textarea id="greeting" name="attributes[Greeting]" rows="3" maxlength="200">{{ cart.attributes['Greeting'] | escape }}</textarea></p>
+    <div class="total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money_with_currency }}</span></div>
+    <p class="mute">{{ 'cart.taxes' | t }}</p>
+    <p class="mute">{{ 'product.refund' | t }}{% if shop.refund_policy != blank %} <a href="{{ shop.refund_policy.url }}">{{ 'product.refund_link' | t }}</a>{% endif %}</p>
+    <div class="row"><button class="go" name="checkout">{{ 'cart.checkout' | t }}</button><button name="update">{{ 'cart.update' | t }}</button></div>
+  </div>
+</form>
+{%- endif -%}</div>
+
+{% schema %}
+{
+  "name": "Cart"
+}
+{% endschema %}

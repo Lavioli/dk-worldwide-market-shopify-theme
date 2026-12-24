@@ -1,0 +1,8 @@
+{%- liquid
+  assign title_zh = product.metafields.custom.title_zh.value
+  if request.locale.iso_code contains 'zh' and title_zh != blank
+    echo title_zh | escape
+  else
+    echo product.title | escape
+  endif
+-%}

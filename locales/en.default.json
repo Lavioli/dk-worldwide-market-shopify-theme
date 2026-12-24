@@ -1,0 +1,120 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "menu": "Main menu",
+    "search": "Search",
+    "see_all": "See all",
+    "back": "Scroll back",
+    "next": "Scroll on",
+    "close": "Close",
+    "sample": "Sample product. Delete before opening the store.",
+    "not_found": "That page is not here",
+    "go_shop": "Go to the shop",
+    "page": "Page {{ n }} of {{ total }}",
+    "prev_page": "Previous",
+    "next_page": "Next"
+  },
+  "nav": {
+    "shop": "Shop",
+    "prepare": "Prepare",
+    "orders": "Orders",
+    "policies": "Policies",
+    "cart": "Cart"
+  },
+  "hero": {
+    "title": "Gifts to give, dried goods to cook",
+    "line": " ",
+    "text": "A fitting gift for the new year, a birthday or a thank you. Whole dried ginseng roots for tea and soup.",
+    "button": "Shop gift boxes",
+    "alt": "A silk wrapped gift box on a lacquer table inside a moon gate"
+  },
+  "sections": {
+    "all": "All products",
+    "gift_boxes": "Gift boxes",
+    "mushrooms": "Mushrooms",
+    "dried_food": "Dried food",
+    "specials": "This week's specials",
+    "list": "Sections"
+  },
+  "list": {
+    "count": "Products: {{ n }}",
+    "empty": "Nothing here yet.",
+    "no_match": "Nothing matches. Try a shorter word.",
+    "results": "Search results",
+    "sort": "Sort by",
+    "apply": "Apply"
+  },
+  "product": {
+    "add": "Add",
+    "add_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "choose": "Choose",
+    "size": "Choose",
+    "per_oz": "{{ price }} per oz",
+    "was": "Was",
+    "silk": "Silk wrap",
+    "red": "Cinnabar red",
+    "gold": "Imperial gold",
+    "jade": "Jade green",
+    "species": "Species",
+    "origin": "Origin",
+    "contains": "Contains",
+    "refund": "Sealed packs: 30 days to return for a refund, you pay return postage, no restocking fee. Opened packs: refunds for quality problems only.",
+    "refund_link": "Read the refund policy"
+  },
+  "silk": {
+    "title": "Which silk to choose",
+    "red_t": "New year and weddings",
+    "red": "Red stands for luck and celebration, and suits any happy occasion.",
+    "gold_t": "An elder's birthday",
+    "gold": "Gold suggests honor and prosperity. Gifts in pairs are traditional.",
+    "jade_t": "Thanks and visits",
+    "jade": "Jade green is quieter, for a teacher, a host or a business partner."
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "quantity": "Quantity",
+    "less": "One less",
+    "more": "One more",
+    "remove": "Remove",
+    "free": "Free standard shipping in the lower 48 states.",
+    "to_free": "{{ amount }} more for free shipping in the lower 48.",
+    "greeting": "Greeting to include with the gift (optional)",
+    "subtotal": "Subtotal",
+    "taxes": "Shipping and any tax are worked out at checkout.",
+    "update": "Update cart",
+    "checkout": "Go to checkout",
+    "added": "Added to cart.",
+    "error": "That could not be added. It may be out of stock."
+  },
+  "prepare": {
+    "soak": "Soaking dried sea cucumber takes about three days",
+    "d1_t": "Day 1",
+    "d1": "Rinse. Soak in cold, oil-free water in the fridge for 24 hours.",
+    "d2_t": "Day 2",
+    "d2": "Slit the belly, remove any sand and the mouth ring, and change the water.",
+    "d3_t": "Simmer",
+    "d3": "Simmer gently for 30 to 60 minutes until a chopstick slides in. Cool in the pot.",
+    "d4_t": "Day 3",
+    "d4": "Soak again in clean cold water in the fridge for 24 hours. It will swell.",
+    "d5_t": "Keep",
+    "d5": "Cook within 2 days, or freeze in single portions.",
+    "ginseng": "Three easy ways to use ginseng",
+    "g1_t": "Tea",
+    "g1": "Steep a few slices in hot water for 10 minutes. Refill until the flavor fades.",
+    "g2_t": "Soup",
+    "g2": "Add slices or a small root to chicken soup for the last hour.",
+    "g3_t": "Storage",
+    "g3": "Keep dry and sealed, away from light. The fridge helps in humid weather.",
+    "note": "General kitchen guidance. The instructions on the pack come first."
+  },
+  "footer": {
+    "notice": "Our products are foods and are not intended to diagnose, treat, cure or prevent any disease."
+  },
+  "password": {
+    "title": "Opening soon",
+    "enter": "Enter with password",
+    "label": "Password"
+  }
+}

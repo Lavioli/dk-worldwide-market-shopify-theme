@@ -1,0 +1,23 @@
+{%- comment -%} Uses the product photo. Products tagged "sample" fall back to theme artwork. {%- endcomment -%}
+{%- liquid
+  assign size = size | default: 500
+-%}
+{%- if product.featured_image -%}
+  {{ product.featured_image | image_url: width: size | image_tag: loading: 'lazy', id: id, alt: product.featured_image.alt }}
+{%- elsif product.tags contains 'sample' -%}
+  {%- liquid
+    assign file = 'sample-' | append: product.handle
+    for tag in product.tags
+      if tag contains 'silk-'
+        assign file = file | append: '-' | append: tag | remove: 'silk-'
+      endif
+    endfor
+    if silk != blank
+      assign file = 'sample-' | append: product.handle | append: '-' | append: silk
+    endif
+    assign file = file | append: '.svg'
+  -%}
+  <img src="{{ file | asset_url }}" width="780" height="720" loading="lazy" alt=""{% if id %} id="{{ id }}"{% endif %}>
+{%- else -%}
+  {{ 'product-1' | placeholder_svg_tag }}
+{%- endif -%}
